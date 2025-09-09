@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--The code is a mess, only god knows whats written in here, kindly do not judge-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>alive</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <meta property="og:title" content="Alive - because you matter">
+    <meta property="og:description"
+        content="Alive is an initiative to spread awareness about mental health and suicide. Not just as some statistics, but as lives. ">
+    <style>
+        :root {
+            --primary-light: #d9f2e6;
+            --primary: #9ddac6;
+            --primary-dark: #5aa98d;
+            --text: #2e2e2e;
+            --muted: #555;
+            --bg: #fdfdfd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .hero {
+            background: linear-gradient(180deg, var(--primary-light), var(--bg));
+            padding: 4rem 1.5rem 6rem;
+            border-bottom-left-radius: 60px;
+            border-bottom-right-radius: 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero .intro {
+            max-width: 650px !important;
+            margin: 0 auto 2.5rem;
+            font-size: 1.15rem;
+            color: #333;
+        }
+
+        .hero .actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--primary-dark);
+            color: white;
+            padding: 0.8rem 1.6rem;
+            border-radius: 28px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+        }
+
+        .stats {
+            max-width: 1000px !important;
+            margin: 0 auto 4rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .statsheader {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat .number {
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            position: relative;
+        }
+
+        .stat p {
+            margin-top: 0.6rem;
+            color: var(--muted);
+            cursor: help;
+        }
+
+        .mental-health {
+            max-width: 800px !important;
+            margin: 0 auto 4rem auto;
+            padding: 0 1.5rem;
+            text-align: justify;
+        }
+
+        .mental-health h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .reasons {
+            background: var(--primary-light);
+            padding: 3rem 1.5rem 4rem 1.5rem;
+            border-radius: 20px;
+            max-width: 900px !important;
+            margin: 4rem auto;
+        }
+
+        .reasons h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            text-align: center;
+            color: var(--primary-dark);
+            margin-bottom: 2rem;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .reason {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .helplines {
+            max-width: 800px !important;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+            text-align: center;
+        }
+
+        .helplines h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .chip {
+            background: var(--primary);
+            color: #fff;
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            font-weight: 500;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding: 2rem 1rem;
+            text-align: center;
+            background: var(--primary-light);
+            border-top: 2px solid var(--primary);
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        footer .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        #initiative-section {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: #f2f0ff;
+            /* soft pastel shade */
+            border-radius: 12px;
+            margin: 3rem auto;
+            max-width: 900px !important;
+        }
+
+        #initiative-section h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 2rem;
+            color: #6c5ce7;
+            margin-bottom: 1rem;
+        }
+
+        #initiative-section p {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons button {
+            margin: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            background: #6c5ce7;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cta-buttons button:hover {
+            background: #4b3fa7;
+        }
+
+        section:not(:first-of-type):not(:last-of-type) {
+            max-width: 95vw;
+        }
+
+        .mental-health a {
+            all: unset;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+        <h1>alive</h1>
+        <p><i>because you matter</i></p>
+        <p class="intro">"alive" is an initiative to spread awareness about mental health and suicide. Not just as some
+            statistics, but as lives. Every loss is a tragedy. This space is a reminder that people matter, and to
+            foster compassion so everyone feels safe and valued.</p>
+        <div class="actions">
+            <a href="#helplines" class="btn">Find Support</a>
+            <a href="#join" class="btn join" onclick="shareSite()">Join the Initiative</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <div class="number">3rd</div>
+            <p><a style="all:unset;" href="https://www.who.int/en/news-room/fact-sheets/detail/suicide"
+                    target="_blank">leading cause of death<span style="cursor:pointer">*</span></a></p>
+        </div>
+        <div class="stat">
+            <div class="number">720k+</div>
+            <p><a style="all:unset;" href="https://www.who.int/news-room/fact-sheets/detail/suicide"
+                    target="_blank">lives lost every year</a></p>
+        </div>
+        <div class="stat">
+            <div class="number">Every 43s</div>
+            <p><a style="all:unset;"
+                    href="https://www.healthdata.org/news-events/newsroom/news-releases/about-740000-global-deaths-suicide-occur-annually-thats-one"
+                    target="_blank">one life is lost</a></p>
+        </div>
+    </section>
+
+    <section class="mental-health">
+        <h2>All due to suicide</h2>
+        <p><span style="font-weight:600">Mental health struggles can feel like a storm no one else sees.</span> Tiring,
+            confusing, and sometimes too
+            much to carry alone. But struggling doesn't mean you're "crazy" or broken; it just means you're human. When
+            these feelings pile up without support, they can blur hope and make life feel unbearable. And that's often
+            where thoughts of suicide begin.</p>
+        <p style="margin-top:15px;"><span style="font-weight:600">Suicide doesn't just end a life.</span> It sends out
+            ripples of loss and unanswered questions through
+            families,
+            friends, and communities. Its impact lingers, shaping the lives of everyone left behind. That's why this
+            matters: because every single life carries meaning, every story has worth, and no one should ever feel their
+            only option is to disappear.</p>
+        <p style="margin-top:15px;"><span style="font-weight:600">Many times people joke about such topics,</span>
+            brushing
+            it off as if it's
+            nothing. A little humor can be a coping mechanism at times, but when it goes too far, it dismisses the real
+            pain behind these
+            struggles. And often, people only realize the depth of it when it touches their own lives or someone they
+            love.</p>
+        <p style="text-align:center;color: var(--primary-dark);margin-top:15px;font-weight:500">That's why awareness
+            matters.<br> So we don't wait for tragedy before we learn
+            compassion.</p>
+    </section>
+
+    <div style="text-align:center"><a class="btn"
+            style="border: 3px solid var(--primary-dark); color: white; background:var(--primary-dark);cursor:pointer"
+            onclick="document.getElementById('help-others').style.display = (document.getElementById('help-others').style.display === 'none' || document.getElementById('help-others').style.display === '') ? 'block' : 'none'"
+            style="cursor:pointer">How to help others?</a></div>
+    <section class="mental-health" id="help-others"
+        style="display:none; margin-top: -10px;padding:30px 20px 20px 20px;border-radius:14px; border: 3px solid var(--primary-dark);">
+        <p>This website was never meant to be a crowd-gathering event, a publicity stunt, or just another page with
+            ribbons, hashtags, and quotes in September. Its aim is far deeper. I want to help create real impact,
+            provide actionable
+            ways to help, and foster genuine awareness about mental health and suicide.</p>
+        <p style="margin-top:15px;">Thank you for taking the time to click here and engage. Your attention matters. By
+            being here, you've already taken a step toward understanding that every life carries value, and that even
+            small efforts can ripple outward in meaningful ways.</p>
+        <p style="margin:15px auto;">Let's be real, awareness alone has never been enough. Sure, certain dates come
+            around: World Suicide
+            Prevention Day, Mental Health Awareness Month and blah blah! People share content, post messages, and then
+            forget. But
+            fleeting awareness rarely leads to real change. This initiative is different. Here, awareness is coupled
+            with tangible actions, support systems, and resources that anyone can use to make a meaningful difference,
+            whether for themselves or someone else.</p>
+        <h2>How to support someone?</h2>
+        <p style="margin:-5px auto;">Wanting to help someone is powerful, but knowing how to do it safely and
+            effectively makes the difference. Here are practical ways to support someone:</p>
+        <p style="margin-top:15px;">
+            <b>1. Sit.</b> You don't need to be a counsellor. You don't need the perfect words. In fact, you don't need
+            words at all. Sometimes the best thing you can do to someone who is struggling is to sit next to them, in
+            their silence, in their tears.
+            Hold space without fixing. People don't remember grand speeches, they remember who didn't leave.
+        </p>
+        <p style="margin-top:15px;">
+            <b>2. Listen.</b> The most important thing you can do to people is nothing out of this world. It is to
+            simply listen. Letting people speak without interrupting,
+            correcting, or immediately offering solutions. Validating their feelings makes them feel seen and
+            understood, and it reduces the sense of isolation that often fuels hopelessness.<a
+                href="https://www.mentalhealth.org.uk/explore-mental-health/a-z-topics/listening" target="_blank">🔗</a>
+        </p>
+        <p style="margin-top:15px;">
+            <b>3. Ask.</b> We all see the signs marketed everywhere. So if you suspect that someone around you is not
+            doing good, just ask them. No dancing around it, or "hey how's the weather?" If you think someone is
+            thinking about suicide, ask them plainly: "Are you thinking of
+            hurting yourself?" Or if someone feels depressed, ask them how are they doing. You won't "plant the idea" of
+            suicide, self harm or depression in their head. In fact, most people feel a huge sense of
+            relief that someone finally noticed and asked. Silence kills.
+        </p>
+        <p style="margin-top:15px;">
+            <b>4. Respect boundaries.</b> Healing is non-linear. Sometimes your friend may withdraw or push you away.
+            Respecting their space while remaining available is essential. This balance builds trust and allows them to
+            reach out on their terms.
+            <a href="https://www.activeminds.org/about-mental-health/help-a-friend/" target="_blank">🔗</a>
+        </p>
+        <p style="margin-top:15px;">
+            <b>5. Encourage professional help.</b> While your presence is valuable, professional support is crucial. We
+            are not qualified enough to help them after a certain level.
+            Gently suggest counseling, therapy, or helplines, and offer to help them find appropriate resources.
+            Remember, you are
+            a bridge, not a replacement, for trained support.
+            <a href="https://www.nami.org/Your-Journey/Individuals-with-Mental-Illness/Helping-Someone"
+                target="_blank">🔗</a>
+        </p>
+        <p style="margin-top:15px;">
+            <b>6. Support, literally.</b> Mental health crisis is paralyzing. Expect people you help not have the energy
+            to take the step
+            themselves. So you become their support. You being there can literally make the next step possible. Don't
+            just tell them to call the helpline, stay with them as they do, or keep reminding them to visit their
+            counsellor.
+        </p>
+        <p style="margin-top:15px;">
+            <b>7. Act.</b> If you notice immediate risk like talking about suicide, drastic changes in behavior, or
+            self-harm, act quickly. Contact local helplines, nearby professionals, or emergency services.
+            Quick, informed intervention can save a life.
+            <a href="https://sprc.org/warning-signs-of-suicide/" target="_blank">🔗</a>
+        </p>
+        <p style="margin-top:15px;">
+            <b>8. Take care of yourself too.</b> Supporting someone in pain can be emotionally draining. Don't neglect
+            your own mental health.
+            Setting healthy boundaries and reaching out for support ensures that you can keep showing up for others
+            without burning yourself out.
+            <a href="https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health" target="_blank">🔗</a>
+        </p>
+        <p style="margin-top:15px;">
+            Do checkout the linked authentic resources for detailed information on signs, symptoms, and how to help.
+        </p>
+    </section>
+
+    <section class="reasons">
+        <h2>Reasons to Stay</h2>
+        <div class="reasons-grid">
+            <div class="reason"><b>You are not alone.</b><br>Even if it feels that way, there are people who care</div>
+            <div class="reason"><b>Feelings pass.</b><br>The heaviness you feel now won't last forever</div>
+            <div class="reason"><b>Your presence matters.</b><br>You make a difference in ways you may not realize</div>
+            <div class="reason"><b>You are enough.</b><br>You don't have to fix everything overnight</div>
+            <div class="reason"><b>Healing is real.</b><br>Pain can be addressed, understood and softened</div>
+            <div class="reason"><b>Tommorows are different.</b><br>Everyday is a new chance for hope</div>
+        </div>
+    </section>
+
+    <section class="helplines" id="helplines">
+        <div class="chips">
+            <a class="chip" href="https://icallhelpline.org/" target="_blank">iCALL (+91 91529 87821)</a>
+            <a class="chip" href="https://www.aasra.info/" target="_blank">AASRA (022 2754 6669)</a>
+            <a class="chip" href="hhttps://988lifeline.org/" target="_blank">988</a>
+            <a class="chip" href="https://findahelpline.com" target="_blank">Find a Helpline</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="quote">“Hope is real. Help is real. Stay alive - because you matter.”</div>
+        <p><b>Alive Initiative</b> - vibecoded with love and hope by <b><a href="https://soham-wani.github.io"
+                    style="all:unset;cursor:pointer" target="_blank">Soham Wani</a></b> and ChatGPT<br><i><a
+                    href="mailto:sohamwani1812@gmail.com" style="all:unset;cursor:pointer" target="_blank">Suggestions
+                    and feedbacks are always welcome</a></i></p>
+    </footer>
+
+    <script>
+        async function shareSite() {
+            const shareData = {
+                title: 'alive - because you matter',
+                url: window.location.href
+            };
+
+            try {
+                await navigator.share(shareData);
+                console.log('Shared successfully');
+            } catch (err) {
+                alert('Error. Try sharing the link instead. Thank you!');
+                console.error('Share failed', err);
+            }
+        }
+    </script>
+</body>
+
+</html>
